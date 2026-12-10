@@ -764,6 +764,7 @@ static void sk_psock_verdict_apply(struct sk_psock *psock,
 	case __SK_DROP:
 		/* fall-through */
 	default:
+		kfree_skb(skb);
 		break;
 	}
 }
