@@ -156,7 +156,7 @@ static int proc_fd_link(struct dentry *dentry, struct path *path)
 		struct file *fd_file;
 
 		spin_lock(&files->file_lock);
-		fd_file = files_lookup_fd_rcu(files, fd);
+		fd_file = files_lookup_fd_locked(files, fd);
 		if (fd_file) {
 			*path = fd_file->f_path;
 			path_get(&fd_file->f_path);
